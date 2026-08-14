@@ -415,23 +415,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Stats bar */}
-      <div className="border-y border-white/5 bg-[#0a0a0a]">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-12 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            { val: "7+", label: "Brand Verticals" },
-            { val: "200+", label: "Images Edited" },
-            { val: "30+", label: "Brand Clients" },
-            { val: "8", label: "Influencers" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="font-display text-3xl font-700 text-[#c8a96e]">{stat.val}</p>
-              <p className="font-mono-dm text-[10px] tracking-widest text-white/30 mt-1">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Work sections */}
       {SECTIONS.map((section, index) => (
         <SectionBlock key={section.id} section={section} index={index} />
