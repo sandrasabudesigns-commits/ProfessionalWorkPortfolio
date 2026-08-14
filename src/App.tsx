@@ -382,9 +382,9 @@ export default function App() {
           <img
             src={sandraPhoto}
             alt="Sandra — AI Image & Video Editor"
-            className="w-full h-full object-cover object-top opacity-60"
+            className="w-full h-full object-cover object-top opacity-100"
           />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #080808 20%, rgba(8,8,8,0.5) 60%, rgba(8,8,8,0.2) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #080808 15%, rgba(8,8,8,0.4) 45%, rgba(8,8,8,0.05) 75%, transparent 100%)" }} />
         </div>
 
         <div className="relative max-w-screen-xl mx-auto px-6 md:px-12 pb-20 md:pb-28 w-full">
