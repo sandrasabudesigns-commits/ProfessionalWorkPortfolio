@@ -1,4 +1,5 @@
 import { useState, useRef } from "react"
+import sandraPhoto from "@/imports/WhatsApp_Image_2026-06-12_at_3.53.44_PM.jpeg"
 
 const NAV_ITEMS = [
   { label: "Clothing", href: "#clothing" },
@@ -379,9 +380,9 @@ export default function App() {
       <header ref={heroRef} className="relative min-h-screen flex flex-col justify-end overflow-hidden pt-14">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1774254379215-aebb016e7d27?w=1600&h=1100&fit=crop&auto=format"
-            alt="Fashion editorial"
-            className="w-full h-full object-cover opacity-30"
+            src={sandraPhoto}
+            alt="Sandra — AI Image & Video Editor"
+            className="w-full h-full object-cover object-top opacity-60"
           />
           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #080808 20%, rgba(8,8,8,0.5) 60%, rgba(8,8,8,0.2) 100%)" }} />
         </div>
@@ -389,13 +390,12 @@ export default function App() {
         <div className="relative max-w-screen-xl mx-auto px-6 md:px-12 pb-20 md:pb-28 w-full">
           <p className="font-mono-dm text-[10px] tracking-[0.3em] text-[#c8a96e] mb-6">CREATIVE MEDIA EDITOR — BRAND &amp; MARKETING</p>
           <h1 className="font-display text-6xl md:text-8xl lg:text-[110px] font-900 leading-[0.92] tracking-tight mb-8 max-w-4xl">
-            Images<br />
-            <em className="not-italic text-white/30">that</em><br />
-            Speak
+            Hi, I am<br />
+            <em className="not-italic text-[#c8a96e]">Sandra</em>
           </h1>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <p className="text-white/50 text-sm leading-relaxed max-w-sm">
-              A curated selection of retouching, colour grading, and visual editing work across seven brand categories — from clothing to technology.
+            <p className="text-white/60 text-sm leading-relaxed max-w-sm">
+              I am an AI image and video editor — specialising in brand visuals, creative retouching, and content production across fashion, lifestyle, retail, and beyond.
             </p>
             <a href="#clothing" className="inline-flex items-center gap-3 border border-[#c8a96e]/40 hover:border-[#c8a96e] text-[#c8a96e] px-6 py-3 font-mono-dm text-[10px] tracking-[0.2em] transition-colors duration-300 self-start md:self-auto">
               VIEW WORK
