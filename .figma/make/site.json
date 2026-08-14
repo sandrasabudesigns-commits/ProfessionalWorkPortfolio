@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Create a professional portfolio website to showcase your work across various industries, featuring sections for images and influencer collaborations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
