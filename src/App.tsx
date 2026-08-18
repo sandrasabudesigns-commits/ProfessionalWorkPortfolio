@@ -107,55 +107,6 @@ const INFLUENCERS = [
   { handle: "@layla.creative", followers: "410K", niche: "Art & Fashion", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1771919358565-059d9348b50b?w=120&h=120&fit=crop&auto=format" },
 ]
 
-function CategoryRow({ cat }: { cat: Category }) {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className="border-b border-white/10">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 md:px-12 py-6 group hover:bg-white/[0.02] transition-colors duration-200 text-left"
-      >
-        <div className="flex items-center gap-6 md:gap-12">
-          <span className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] w-6">{cat.tag}</span>
-          <span className="font-display text-2xl md:text-4xl font-700 group-hover:text-[#c8a96e] transition-colors duration-300">{cat.title}</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="font-mono-dm text-[10px] tracking-widest text-white/30 hidden md:block">{cat.items.length} IMAGES</span>
-          <div className={`w-7 h-7 rounded-full border border-white/20 flex items-center justify-center transition-transform duration-300 ${open ? "rotate-45" : ""}`}>
-            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M5.5 1v9M1 5.5h9"/>
-            </svg>
-          </div>
-        </div>
-      </button>
-
-      {open && (
-        <div className="px-6 md:px-12 pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-px bg-white/5">
-            {cat.items.map((item, i) => (
-              <div key={i} className="relative overflow-hidden group bg-[#0f0f0f]" style={{ aspectRatio: "3/4" }}>
-                <img
-                  src={item.img}
-                  alt={item.alt}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                  style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%)" }}
-                />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400">
-                  <p className="font-mono-dm text-[9px] text-[#c8a96e] tracking-widest mb-1">{item.year}</p>
-                  <p className="font-display text-sm text-white leading-snug">{item.label}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -246,9 +197,23 @@ export default function App() {
           </div>
         </div>
 
-        <div className="border-t border-white/10">
-          {CATEGORIES.map((cat) => (
-            <CategoryRow key={cat.id} cat={cat} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-px bg-white/5 mt-2">
+          {CATEGORIES.flatMap((cat) => cat.items).map((item, i) => (
+            <div key={i} className="relative overflow-hidden group bg-[#0f0f0f]" style={{ aspectRatio: "3/4" }}>
+              <img
+                src={item.img}
+                alt={item.alt}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+                style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%)" }}
+              />
+              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400">
+                <p className="font-mono-dm text-[9px] text-[#c8a96e] tracking-widest mb-1">{item.year}</p>
+                <p className="font-display text-sm text-white leading-snug">{item.label}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>
