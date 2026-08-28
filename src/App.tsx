@@ -1,5 +1,10 @@
 import { useState } from "react"
 import sandraPhoto from "@/imports/WhatsApp_Image_2026-06-12_at_3.53.44_PM.jpeg"
+import kabirPhoto from "@/imports/image.png"
+import noorPhoto from "@/imports/image-1.png"
+import kavyaPhoto from "@/imports/image-2.png"
+import radhikaPhoto from "@/imports/image-3.png"
+import siaPhoto from "@/imports/image-4.png"
 
 const NAV_ITEMS = [
   { label: "Intro", href: "#intro" },
@@ -97,11 +102,11 @@ const CATEGORIES: Category[] = [
 ]
 
 const INFLUENCERS = [
-  { name: "Kabir Manja", handle: "@kabir.manja", role: "Image Editor", ig: "https://www.instagram.com/kabir.manja?igsh=c3hpa2d2dTgyaW9j", avatar: "https://images.unsplash.com/photo-1783379793564-4507f62122c8?w=120&h=120&fit=crop&auto=format" },
-  { name: "Noor Shah", handle: "@itsjustnoorshah", role: "Image Editor", ig: "https://www.instagram.com/itsjustnoorshah?igsh=MWYzdGJrMWh6bHE1Yw==", avatar: "https://images.unsplash.com/photo-1606132653399-36248f2e2a99?w=120&h=120&fit=crop&auto=format" },
-  { name: "Kavya Mehra", handle: "@therealkavyamehra", role: "Image Editor", ig: "https://www.instagram.com/therealkavyamehra?igsh=MXJjN2dsMDNtbzRnMA==", avatar: "https://images.unsplash.com/photo-1777901513124-aba5eb12110d?w=120&h=120&fit=crop&auto=format" },
-  { name: "Radhika Subramaniam", handle: "@indiawithradhika", role: "Image Editor", ig: "https://www.instagram.com/indiawithradhika?igsh=YmlpY25laHh0MnZ3", avatar: "https://images.unsplash.com/photo-1783379799523-805e1728de50?w=120&h=120&fit=crop&auto=format" },
-  { name: "Sia (AI Influencer)", handle: "@style.with.sia", role: "Video & Image Editor", ig: "https://www.instagram.com/style.with.sia?igsh=Z3hnY2xmZ3h3ZTA2", avatar: "https://images.unsplash.com/photo-1761005653849-74d20f95ecc2?w=120&h=120&fit=crop&auto=format" },
+  { name: "Kabir Manja", handle: "@kabir.manja", role: "Image Editor", ig: "https://www.instagram.com/kabir.manja?igsh=c3hpa2d2dTgyaW9j", avatar: kabirPhoto },
+  { name: "Noor Shah", handle: "@itsjustnoorshah", role: "Image Editor", ig: "https://www.instagram.com/itsjustnoorshah?igsh=MWYzdGJrMWh6bHE1Yw==", avatar: noorPhoto },
+  { name: "Kavya Mehra", handle: "@therealkavyamehra", role: "Image Editor", ig: "https://www.instagram.com/therealkavyamehra?igsh=MXJjN2dsMDNtbzRnMA==", avatar: kavyaPhoto },
+  { name: "Radhika Subramaniam", handle: "@indiawithradhika", role: "Image Editor", ig: "https://www.instagram.com/indiawithradhika?igsh=YmlpY25laHh0MnZ3", avatar: radhikaPhoto },
+  { name: "Sia (AI Influencer)", handle: "@style.with.sia", role: "Video & Image Editor", ig: "https://www.instagram.com/style.with.sia?igsh=Z3hnY2xmZ3h3ZTA2", avatar: siaPhoto },
 ]
 
 
