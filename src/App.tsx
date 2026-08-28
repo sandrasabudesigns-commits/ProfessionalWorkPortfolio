@@ -193,9 +193,8 @@ export default function App() {
           <div className="flex items-end justify-between mb-12">
             <div>
               <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION B</p>
-              <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">Images I Worked</h2>
+              <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">Pixels I've<br /><em className="not-italic text-[#c8a96e]">Brought to Life</em></h2>
             </div>
-            <p className="hidden md:block font-mono-dm text-[10px] tracking-widest text-white/25 text-right">TAP A CATEGORY<br />TO EXPAND</p>
           </div>
         </div>
 
