@@ -225,10 +225,10 @@ export default function App() {
             <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION C</p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">
-                Social Media<br /><em className="not-italic text-white/25">Collaborations</em>
+                Creators I<br /><em className="not-italic text-white/25">Edited For</em>
               </h2>
               <p className="text-sm text-white/40 leading-relaxed max-w-xs">
-                Influencers I've partnered with — delivering retouched and edited visuals for their sponsored content and campaigns.
+                Instagram creators whose content I edited — handling image retouching, video editing, and visual production for their profiles.
               </p>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function App() {
                     <circle cx="12" cy="12" r="4"/>
                     <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
                   </svg>
-                  <span className="font-mono-dm text-[9px] tracking-widest">INSTAGRAM</span>
+                  <span className="font-mono-dm text-[9px] tracking-widest">VIEW PROFILE</span>
                 </div>
               </a>
             ))}
