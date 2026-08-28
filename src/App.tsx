@@ -97,14 +97,11 @@ const CATEGORIES: Category[] = [
 ]
 
 const INFLUENCERS = [
-  { handle: "@priya.singh_", followers: "284K", niche: "Fashion & Lifestyle", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1606132653399-36248f2e2a99?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@karan.arora", followers: "512K", niche: "Streetwear & Culture", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1783379793564-4507f62122c8?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@nayaab.looks", followers: "198K", niche: "Beauty & FMCG", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1777901513124-aba5eb12110d?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@ritika.moves", followers: "890K", niche: "Fitness & Lifestyle", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1783379799523-805e1728de50?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@sahil.edits", followers: "320K", niche: "Tech & Gadgets", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1761005653849-74d20f95ecc2?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@zoya.brand", followers: "147K", niche: "Retail & Luxury", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1756277242553-147261b654d5?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@devraj.finance", followers: "230K", niche: "Finance & Business", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1656189368832-43a6dd24f18f?w=120&h=120&fit=crop&auto=format" },
-  { handle: "@layla.creative", followers: "410K", niche: "Art & Fashion", ig: "https://www.instagram.com/", avatar: "https://images.unsplash.com/photo-1771919358565-059d9348b50b?w=120&h=120&fit=crop&auto=format" },
+  { name: "Kabir Manja", handle: "@kabir.manja", role: "Image Editor", ig: "https://www.instagram.com/kabir.manja?igsh=c3hpa2d2dTgyaW9j", avatar: "https://images.unsplash.com/photo-1783379793564-4507f62122c8?w=120&h=120&fit=crop&auto=format" },
+  { name: "Noor Shah", handle: "@itsjustnoorshah", role: "Image Editor", ig: "https://www.instagram.com/itsjustnoorshah?igsh=MWYzdGJrMWh6bHE1Yw==", avatar: "https://images.unsplash.com/photo-1606132653399-36248f2e2a99?w=120&h=120&fit=crop&auto=format" },
+  { name: "Kavya Mehra", handle: "@therealkavyamehra", role: "Image Editor", ig: "https://www.instagram.com/therealkavyamehra?igsh=MXJjN2dsMDNtbzRnMA==", avatar: "https://images.unsplash.com/photo-1777901513124-aba5eb12110d?w=120&h=120&fit=crop&auto=format" },
+  { name: "Radhika Subramaniam", handle: "@indiawithradhika", role: "Image Editor", ig: "https://www.instagram.com/indiawithradhika?igsh=YmlpY25laHh0MnZ3", avatar: "https://images.unsplash.com/photo-1783379799523-805e1728de50?w=120&h=120&fit=crop&auto=format" },
+  { name: "Sia (AI Influencer)", handle: "@style.with.sia", role: "Video & Image Editor", ig: "https://www.instagram.com/style.with.sia?igsh=Z3hnY2xmZ3h3ZTA2", avatar: "https://images.unsplash.com/photo-1761005653849-74d20f95ecc2?w=120&h=120&fit=crop&auto=format" },
 ]
 
 
@@ -225,7 +222,7 @@ export default function App() {
             <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION C</p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">
-                Creators I<br /><em className="not-italic text-white/25">Edited For</em>
+                Behind Every<br /><em className="not-italic text-[#c8a96e]">Great Feed</em>
               </h2>
               <p className="text-sm text-white/40 leading-relaxed max-w-xs">
                 Instagram creators whose content I edited — handling image retouching, video editing, and visual production for their profiles.
@@ -243,11 +240,11 @@ export default function App() {
                 className="group flex flex-col items-center text-center p-6 bg-[#0f0f0f] hover:bg-[#141414] border border-transparent hover:border-[#c8a96e]/40 transition-all duration-300"
               >
                 <div className="relative w-16 h-16 rounded-full overflow-hidden mb-4 ring-2 ring-transparent group-hover:ring-[#c8a96e] transition-all duration-300">
-                  <img src={inf.avatar} alt={inf.handle} className="w-full h-full object-cover" />
+                  <img src={inf.avatar} alt={inf.name} className="w-full h-full object-cover" />
                 </div>
-                <p className="font-display text-sm font-600 text-white mb-1">{inf.handle}</p>
-                <p className="font-mono-dm text-[10px] text-[#c8a96e] tracking-widest mb-2">{inf.followers}</p>
-                <p className="text-xs text-white/35">{inf.niche}</p>
+                <p className="font-display text-sm font-600 text-white mb-1">{inf.name}</p>
+                <p className="font-mono-dm text-[10px] text-[#c8a96e] tracking-widest mb-2">{inf.handle}</p>
+                <p className="text-xs text-white/35">{inf.role}</p>
                 <div className="mt-4 flex items-center gap-1.5 text-[#c8a96e] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
