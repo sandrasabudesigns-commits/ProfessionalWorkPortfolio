@@ -154,23 +154,23 @@ export default function App() {
           <img
             src={sandraPhoto}
             alt="Sandra — AI Image & Video Editor"
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover anim-hero-img"
             style={{ objectPosition: "65% 50%" }}
           />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #080808 10%, rgba(8,8,8,0.2) 35%, transparent 60%)" }} />
+          <div className="absolute inset-0 anim-fade-overlay" style={{ background: "linear-gradient(to top, #080808 10%, rgba(8,8,8,0.2) 35%, transparent 60%)" }} />
         </div>
 
         <div className="relative max-w-screen-xl mx-auto px-6 md:px-12 pb-20 md:pb-28 w-full">
-          <p className="font-mono-dm text-[10px] tracking-[0.3em] text-[#c8a96e] mb-6">CREATIVE MEDIA EDITOR — BRAND &amp; MARKETING</p>
-          <h1 className="font-display text-6xl md:text-8xl lg:text-[110px] font-900 leading-[0.92] tracking-tight mb-8 max-w-4xl">
+          <p className="anim-tag font-mono-dm text-[10px] tracking-[0.3em] text-[#c8a96e] mb-6">CREATIVE MEDIA EDITOR — BRAND &amp; MARKETING</p>
+          <h1 className="anim-heading font-display text-6xl md:text-8xl lg:text-[110px] font-900 leading-[0.92] tracking-tight mb-8 max-w-4xl">
             Hi, I am<br />
             <em className="not-italic text-[#c8a96e]">Sandra</em>
           </h1>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <p className="text-white/60 text-sm leading-relaxed max-w-sm">
+            <p className="anim-body text-white/60 text-sm leading-relaxed max-w-sm">
               I am an AI image and video editor — specialising in brand visuals, creative retouching, and content production across fashion, lifestyle, retail, and beyond.
             </p>
-            <a href="#works" className="inline-flex items-center gap-3 border border-[#c8a96e]/40 hover:border-[#c8a96e] text-[#c8a96e] px-6 py-3 font-mono-dm text-[10px] tracking-[0.2em] transition-colors duration-300 self-start md:self-auto">
+            <a href="#works" className="anim-cta inline-flex items-center gap-3 border border-[#c8a96e]/40 hover:border-[#c8a96e] text-[#c8a96e] px-6 py-3 font-mono-dm text-[10px] tracking-[0.2em] transition-colors duration-300 self-start md:self-auto">
               VIEW WORK
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M2 6h8M6 2l4 4-4 4"/>
@@ -179,10 +179,10 @@ export default function App() {
           </div>
         </div>
 
-        <div className="absolute right-8 bottom-10 hidden md:flex flex-col items-center gap-3 text-white/20">
+        <div className="anim-scroll absolute right-8 bottom-10 hidden md:flex flex-col items-center gap-3 text-white/20">
           <span className="font-mono-dm text-[9px] tracking-[0.3em] [writing-mode:vertical-rl]">SCROLL</span>
           <div className="w-px h-12 bg-white/20 relative overflow-hidden">
-            <div className="absolute top-0 w-full h-4 bg-[#c8a96e] animate-bounce" />
+            <div className="anim-scroll-dot absolute top-0 w-full h-4 bg-[#c8a96e]" />
           </div>
         </div>
       </section>
