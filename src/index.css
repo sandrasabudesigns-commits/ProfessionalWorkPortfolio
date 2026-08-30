@@ -58,8 +58,8 @@ body {
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(1.06); }
-  to   { opacity: 0.6; transform: scale(1); }
+  from { opacity: 0; transform: scale(1.02); }
+  to   { opacity: 0.35; transform: scale(1); }
 }
 
 @keyframes lineGrow {
