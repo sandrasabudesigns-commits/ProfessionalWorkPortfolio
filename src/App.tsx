@@ -167,9 +167,25 @@ export default function App() {
             <em className="not-italic text-[#c8a96e]">Sandra</em>
           </h1>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <p className="anim-body text-white/60 text-sm leading-relaxed max-w-sm">
-              I am an AI image and video editor — specialising in brand visuals, creative retouching, and content production across fashion, lifestyle, retail, and beyond.
-            </p>
+            <div className="flex flex-col gap-5">
+              <p className="anim-body text-white/60 text-sm leading-relaxed max-w-sm">
+                I am an AI image and video editor — specialising in brand visuals, creative retouching, and content production across fashion, lifestyle, retail, and beyond.
+              </p>
+              <div className="anim-body" style={{ animationDelay: "1.25s", opacity: 0 }}>
+                <div className="inline-flex items-start gap-3 border border-[#c8a96e]/25 bg-[#c8a96e]/5 px-4 py-3 max-w-sm">
+                  <span className="text-[#c8a96e] mt-0.5 shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="font-mono-dm text-[9px] tracking-[0.2em] text-[#c8a96e] mb-1">FEATURED PROJECT</p>
+                    <p className="text-white text-xs font-500 leading-snug mb-1">Chiranjeevi Hanuman: The Eternal</p>
+                    <p className="text-white/40 text-[11px] leading-relaxed">India's first fully generative AI-created feature film, bringing the mythological legend of Lord Hanuman to life.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <a href="#works" className="anim-cta inline-flex items-center gap-3 border border-[#c8a96e]/40 hover:border-[#c8a96e] text-[#c8a96e] px-6 py-3 font-mono-dm text-[10px] tracking-[0.2em] transition-colors duration-300 self-start md:self-auto">
               VIEW WORK
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
