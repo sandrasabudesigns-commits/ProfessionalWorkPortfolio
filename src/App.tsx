@@ -22,93 +22,24 @@ const NAV_ITEMS = [
   { label: "Social", href: "#social" },
 ]
 
-interface WorkItem {
-  img: string
+interface WorkImage {
+  src: string
   alt: string
   label: string
-  year: string
+  brand: string
 }
 
-interface Category {
-  id: string
-  tag: string
-  title: string
-  items: WorkItem[]
-}
-
-const CATEGORIES: Category[] = [
-  {
-    id: "clothing",
-    tag: "01",
-    title: "Clothing Brand",
-    items: [
-      { img: "https://images.unsplash.com/photo-1777901513124-aba5eb12110d?w=600&h=800&fit=crop&auto=format", alt: "Woman in white t-shirt posing", label: "SS25 Campaign — Clean Basics", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1783379793564-4507f62122c8?w=600&h=800&fit=crop&auto=format", alt: "Man in patterned jacket adjusting tie", label: "Heritage Collection — Editorial", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1783379799523-805e1728de50?w=600&h=800&fit=crop&auto=format", alt: "Woman in green patterned jacket", label: "Print Revival — Lookbook", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1682704786682-a410529ec7b0?w=600&h=800&fit=crop&auto=format", alt: "Man in orange shirt sitting", label: "Street Palette — AW24", year: "2024" },
-    ],
-  },
-  {
-    id: "fashion",
-    tag: "02",
-    title: "Fashion",
-    items: [
-      { img: "https://images.unsplash.com/photo-1606132653399-36248f2e2a99?w=600&h=800&fit=crop&auto=format", alt: "Woman in black and white dress", label: "Monochrome Mood — Vogue Pitch", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1774254379215-aebb016e7d27?w=600&h=800&fit=crop&auto=format", alt: "Woman outside store at night", label: "Night City — After Dark Series", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1771919358565-059d9348b50b?w=600&h=800&fit=crop&auto=format", alt: "Two men with clothes rack", label: "Backstage — Pre-Show Portraits", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1756277242553-147261b654d5?w=600&h=800&fit=crop&auto=format", alt: "Man in white suit with shopping bags", label: "Luxury Codes — Brand Campaign", year: "2024" },
-    ],
-  },
-  {
-    id: "lifestyle",
-    tag: "03",
-    title: "Lifestyle",
-    items: [
-      { img: "https://images.unsplash.com/photo-1763069228076-c7e3995e1769?w=600&h=800&fit=crop&auto=format", alt: "People walk past Gucci ads at night", label: "Urban Night — City Portraits", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1761052677690-a89b46343aec?w=600&h=800&fit=crop&auto=format", alt: "Silhouette in front of Louis Vuitton", label: "Luxury Living — Aspirational Set", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1776802792422-6f436418ec56?w=600&h=800&fit=crop&auto=format", alt: "Prada store entrance interior", label: "Architecture of Desire", year: "2024" },
-    ],
-  },
-  {
-    id: "retail",
-    tag: "04",
-    title: "Retail",
-    items: [
-      { img: "https://images.unsplash.com/photo-1770385802963-022a30739d61?w=600&h=800&fit=crop&auto=format", alt: "Tiffany store window", label: "Window Display — Jewellery Retail", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1756277242553-147261b654d5?w=600&h=800&fit=crop&auto=format", alt: "Man with luxury shopping bags", label: "Bag Campaign — Retail Launch", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1776802792422-6f436418ec56?w=600&h=800&fit=crop&auto=format", alt: "Prada store interior", label: "Store Ambience — Brand Refresh", year: "2024" },
-    ],
-  },
-  {
-    id: "fmcg",
-    tag: "05",
-    title: "FMCG",
-    items: [
-      { img: "https://images.unsplash.com/photo-1757802868665-60b771aa399b?w=600&h=800&fit=crop&auto=format", alt: "Amul condensed milk cartons", label: "Dairy Aisle — Packshot Series", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1757802868665-60b771aa399b?w=600&h=800&fit=crop&auto=format", alt: "Consumer goods product", label: "Retail Display — Category Visual", year: "2024" },
-    ],
-  },
-  {
-    id: "finance",
-    tag: "06",
-    title: "Finance",
-    items: [
-      { img: "https://images.unsplash.com/photo-1732723417727-ae6d8d019ab8?w=600&h=800&fit=crop&auto=format", alt: "Financial district cityscape", label: "Financial District — Cityscape", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1656189368832-43a6dd24f18f?w=600&h=800&fit=crop&auto=format", alt: "Man sitting at desk", label: "Executive Portrait — Annual Report", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1642515561103-c7d7c943f6cb?w=600&h=800&fit=crop&auto=format", alt: "Rabobank building", label: "Brand Architecture — Identity Shoot", year: "2024" },
-    ],
-  },
-  {
-    id: "technology",
-    tag: "07",
-    title: "Technology",
-    items: [
-      { img: "https://images.unsplash.com/photo-1761701391167-863560b27f5e?w=600&h=800&fit=crop&auto=format", alt: "Camera illuminated by red light", label: "Hardware Hero — Product Launch", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1761005653849-74d20f95ecc2?w=600&h=800&fit=crop&auto=format", alt: "Red Sony headphones dark surface", label: "Audio Gear — Campaign Packshot", year: "2025" },
-      { img: "https://images.unsplash.com/photo-1761005654036-ffe7410d5d2a?w=600&h=800&fit=crop&auto=format", alt: "Red headphones dark background", label: "Cinematic Device — Mood Build", year: "2024" },
-      { img: "https://images.unsplash.com/photo-1761005653827-9cd95fa1faee?w=600&h=800&fit=crop&auto=format", alt: "Red headphones on closed book", label: "Lifestyle Tech — Contextual Edit", year: "2024" },
-    ],
-  },
+const WORK_IMAGES: WorkImage[] = [
+  { src: antiNorms1, alt: "AntiNorms lip balm product shot", label: "Lip Balm Packshot", brand: "AntiNorms" },
+  { src: antiNorms2, alt: "AntiNorms June campaign", label: "June Campaign", brand: "AntiNorms" },
+  { src: antiNorms3, alt: "AntiNorms June editorial", label: "June Editorial", brand: "AntiNorms" },
+  { src: antiNorms4, alt: "AntiNorms June retouched", label: "June Retouch", brand: "AntiNorms" },
+  { src: antiNorms5, alt: "AntiNorms June hero", label: "June Hero", brand: "AntiNorms" },
+  { src: baggit1, alt: "Baggit Gen-T campaign model with black bag", label: "Gen-T Campaign 01", brand: "Baggit" },
+  { src: baggit2, alt: "Baggit Gen-T campaign model", label: "Gen-T Campaign 02", brand: "Baggit" },
+  { src: baggit3, alt: "Baggit Gen-T editorial", label: "Gen-T Editorial", brand: "Baggit" },
+  { src: baggit4, alt: "Baggit Gen-T product", label: "Gen-T Product", brand: "Baggit" },
+  { src: baggit5, alt: "Baggit campaign", label: "Campaign Hero", brand: "Baggit" },
 ]
 
 const INFLUENCERS = [
@@ -119,6 +50,178 @@ const INFLUENCERS = [
   { name: "Sia (AI Influencer)", handle: "@style.with.sia", role: "Video & Image Editor", ig: "https://www.instagram.com/style.with.sia?igsh=Z3hnY2xmZ3h3ZTA2", avatar: siaPhoto },
 ]
 
+
+function Lightbox({ images, index, onClose, onPrev, onNext }: {
+  images: WorkImage[]
+  index: number
+  onClose: () => void
+  onPrev: () => void
+  onNext: () => void
+}) {
+  const img = images[index]
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+      if (e.key === "ArrowLeft") onPrev()
+      if (e.key === "ArrowRight") onNext()
+    }
+    window.addEventListener("keydown", handler)
+    return () => window.removeEventListener("keydown", handler)
+  }, [onClose, onPrev, onNext])
+
+  // touch swipe
+  const touchStart = { x: 0 }
+  const handleTouchStart = (e: React.TouchEvent) => { touchStart.x = e.touches[0].clientX }
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStart.x - e.changedTouches[0].clientX
+    if (Math.abs(diff) > 50) diff > 0 ? onNext() : onPrev()
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center"
+      style={{ background: "rgba(0,0,0,0.95)" }}
+      onClick={onClose}
+    >
+      {/* Close */}
+      <button
+        className="absolute top-5 right-6 text-white/50 hover:text-white transition-colors z-10 font-mono-dm text-xs tracking-widest"
+        onClick={onClose}
+      >
+        ESC ✕
+      </button>
+
+      {/* Counter */}
+      <div className="absolute top-5 left-6 font-mono-dm text-[10px] tracking-widest text-white/30">
+        {index + 1} / {images.length}
+      </div>
+
+      {/* Prev */}
+      <button
+        className="absolute left-4 md:left-8 z-10 w-10 h-10 flex items-center justify-center border border-white/15 hover:border-[#c8a96e] text-white/50 hover:text-[#c8a96e] transition-all duration-200"
+        onClick={(e) => { e.stopPropagation(); onPrev() }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M10 3L5 8l5 5"/>
+        </svg>
+      </button>
+
+      {/* Image */}
+      <div
+        className="relative max-h-[85vh] max-w-[80vw] flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <img
+          key={index}
+          src={img.src}
+          alt={img.alt}
+          className="max-h-[85vh] max-w-[80vw] object-contain"
+          style={{ animation: "fadeIn 0.25s ease" }}
+        />
+        <div className="absolute bottom-0 left-0 right-0 px-4 py-3" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)" }}>
+          <p className="font-mono-dm text-[9px] tracking-widest text-[#c8a96e]">{img.brand}</p>
+          <p className="font-display text-sm text-white">{img.label}</p>
+        </div>
+      </div>
+
+      {/* Next */}
+      <button
+        className="absolute right-4 md:right-8 z-10 w-10 h-10 flex items-center justify-center border border-white/15 hover:border-[#c8a96e] text-white/50 hover:text-[#c8a96e] transition-all duration-200"
+        onClick={(e) => { e.stopPropagation(); onNext() }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M6 3l5 5-5 5"/>
+        </svg>
+      </button>
+
+      {/* Dot indicators */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
+        {images.map((_, i) => (
+          <div key={i} className={`w-1.5 h-1.5 rounded-full transition-all duration-200 ${i === index ? "bg-[#c8a96e] w-4" : "bg-white/25"}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function WorksSection() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+
+  const openAt = (i: number) => setLightboxIndex(i)
+  const close = useCallback(() => setLightboxIndex(null), [])
+  const prev = useCallback(() => setLightboxIndex(i => i !== null ? (i - 1 + WORK_IMAGES.length) % WORK_IMAGES.length : null), [])
+  const next = useCallback(() => setLightboxIndex(i => i !== null ? (i + 1) % WORK_IMAGES.length : null), [])
+
+  return (
+    <section id="works" className="border-t border-white/10">
+      <div className="max-w-screen-xl mx-auto px-6 md:px-12 pt-20 pb-10">
+        <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION B</p>
+        <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight mb-12">
+          Pixels I've<br /><em className="not-italic text-[#c8a96e]">Brought to Life</em>
+        </h2>
+      </div>
+
+      {/* Row 1 — first 5 */}
+      <div className="grid grid-cols-5 gap-px bg-white/5">
+        {WORK_IMAGES.slice(0, 5).map((img, i) => (
+          <button
+            key={i}
+            onClick={() => openAt(i)}
+            className="relative overflow-hidden group bg-[#0f0f0f] cursor-zoom-in"
+            style={{ aspectRatio: "3/4" }}
+          >
+            <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%)" }} />
+            <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+              <p className="font-mono-dm text-[8px] text-[#c8a96e] tracking-widest mb-0.5">{img.brand}</p>
+              <p className="font-display text-xs text-white leading-snug">{img.label}</p>
+            </div>
+            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="w-6 h-6 bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" strokeWidth="1.5">
+                  <path d="M1 9l8-8M5 1h4v4"/>
+                </svg>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Row 2 — remaining 5 */}
+      <div className="grid grid-cols-5 gap-px bg-white/5 mt-px">
+        {WORK_IMAGES.slice(5).map((img, i) => (
+          <button
+            key={i + 5}
+            onClick={() => openAt(i + 5)}
+            className="relative overflow-hidden group bg-[#0f0f0f] cursor-zoom-in"
+            style={{ aspectRatio: "3/4" }}
+          >
+            <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%)" }} />
+            <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+              <p className="font-mono-dm text-[8px] text-[#c8a96e] tracking-widest mb-0.5">{img.brand}</p>
+              <p className="font-display text-xs text-white leading-snug">{img.label}</p>
+            </div>
+            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="w-6 h-6 bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" strokeWidth="1.5">
+                  <path d="M1 9l8-8M5 1h4v4"/>
+                </svg>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {lightboxIndex !== null && (
+        <Lightbox images={WORK_IMAGES} index={lightboxIndex} onClose={close} onPrev={prev} onNext={next} />
+      )}
+    </section>
+  )
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -214,36 +317,7 @@ export default function App() {
       </section>
 
       {/* ── B: WORKS ── */}
-      <section id="works" className="border-t border-white/10">
-        <div className="max-w-screen-xl mx-auto px-6 md:px-12 pt-20 pb-6">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION B</p>
-              <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">Pixels I've<br /><em className="not-italic text-[#c8a96e]">Brought to Life</em></h2>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-px bg-white/5 mt-2">
-          {CATEGORIES.flatMap((cat) => cat.items).map((item, i) => (
-            <div key={i} className="relative overflow-hidden group bg-[#0f0f0f]" style={{ aspectRatio: "3/4" }}>
-              <img
-                src={item.img}
-                alt={item.alt}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%)" }}
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400">
-                <p className="font-mono-dm text-[9px] text-[#c8a96e] tracking-widest mb-1">{item.year}</p>
-                <p className="font-display text-sm text-white leading-snug">{item.label}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <WorksSection />
 
       {/* ── C: SOCIAL MEDIA ── */}
       <section id="social" className="border-t border-white/10">
