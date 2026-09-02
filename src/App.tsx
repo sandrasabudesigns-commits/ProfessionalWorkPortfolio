@@ -174,7 +174,6 @@ function WorksSection() {
   return (
     <section id="works" className="border-t border-white/10">
       <div className="max-w-screen-xl mx-auto px-6 md:px-12 pt-20 pb-10">
-        <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION B</p>
         <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight mb-12">
           Pixels I've<br /><em className="not-italic text-[#c8a96e]">Brought to Life</em>
         </h2>
@@ -190,18 +189,6 @@ function WorksSection() {
             style={{ aspectRatio: "3/4" }}
           >
             <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%)" }} />
-            <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-              <p className="font-mono-dm text-[8px] text-[#c8a96e] tracking-widest mb-0.5">{img.brand}</p>
-              <p className="font-display text-xs text-white leading-snug">{img.label}</p>
-            </div>
-            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div className="w-6 h-6 bg-white/10 backdrop-blur-sm flex items-center justify-center">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" strokeWidth="1.5">
-                  <path d="M1 9l8-8M5 1h4v4"/>
-                </svg>
-              </div>
-            </div>
           </button>
         ))}
       </div>
@@ -313,7 +300,6 @@ export default function App() {
       <section id="social" className="border-t border-white/10">
         <div className="max-w-screen-xl mx-auto px-6 md:px-12 py-20 md:py-28">
           <div className="mb-14">
-            <p className="font-mono-dm text-[10px] tracking-[0.2em] text-[#c8a96e] mb-3">SECTION C</p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <h2 className="font-display text-4xl md:text-6xl font-700 leading-tight">
                 Behind Every<br /><em className="not-italic text-[#c8a96e]">Great Feed</em>
