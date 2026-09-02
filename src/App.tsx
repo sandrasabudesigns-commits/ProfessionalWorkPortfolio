@@ -1,10 +1,20 @@
-import { useState } from "react"
+import { useState, useEffect, useCallback } from "react"
 import sandraPhoto from "@/imports/WhatsApp_Image_2026-06-12_at_3.53.44_PM.jpeg"
 import kabirPhoto from "@/imports/image.png"
 import noorPhoto from "@/imports/image-1.png"
 import kavyaPhoto from "@/imports/image-2.png"
 import radhikaPhoto from "@/imports/image-3.png"
 import siaPhoto from "@/imports/image-4.png"
+import antiNorms1 from "@/imports/Antinorms_June_00008.jpg"
+import antiNorms2 from "@/imports/Antinorms_June_0009.jpg"
+import antiNorms3 from "@/imports/Antinorms_June_0010.jpg"
+import antiNorms4 from "@/imports/Antinorms_June_0018_d90abd13_2d.jpg"
+import antiNorms5 from "@/imports/AntiNorms_June_0036.jpg"
+import baggit1 from "@/imports/Baggit_genT_000013png.png"
+import baggit2 from "@/imports/Baggit_genT_000014.png"
+import baggit3 from "@/imports/Baggit_genT_000015.png"
+import baggit4 from "@/imports/Baggit_genT_000017.png"
+import baggit5 from "@/imports/baggit_2.png"
 
 const NAV_ITEMS = [
   { label: "Intro", href: "#intro" },
