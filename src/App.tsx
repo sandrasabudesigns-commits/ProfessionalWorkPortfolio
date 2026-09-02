@@ -15,6 +15,14 @@ import baggit2 from "@/imports/Baggit_genT_000014.png"
 import baggit3 from "@/imports/Baggit_genT_000015.png"
 import baggit4 from "@/imports/Baggit_genT_000017.png"
 import baggit5 from "@/imports/baggit_2.png"
+import mm1 from "@/imports/MM_Oct2025_FestiveDhamaka_1920_1080.png"
+import mm2 from "@/imports/MM_Oct2025_JeansMen_1920.png"
+import turtle1 from "@/imports/Turtle_Look1.png"
+import turtle2 from "@/imports/TurtleJuly_Look7_RE_1.png"
+import turtle3 from "@/imports/TurtleJuly_.png"
+import bb1 from "@/imports/BB_006.png"
+import bb2 from "@/imports/BB_011.png"
+import bb3 from "@/imports/BB_017.png"
 
 const NAV_ITEMS = [
   { label: "Intro", href: "#intro" },
@@ -40,6 +48,14 @@ const WORK_IMAGES: WorkImage[] = [
   { src: baggit3, alt: "Baggit Gen-T editorial", label: "Gen-T Editorial", brand: "Baggit" },
   { src: baggit4, alt: "Baggit Gen-T product", label: "Gen-T Product", brand: "Baggit" },
   { src: baggit5, alt: "Baggit campaign", label: "Campaign Hero", brand: "Baggit" },
+  { src: mm1, alt: "Myntra Festive Dhamaka campaign", label: "Festive Dhamaka", brand: "Myntra" },
+  { src: mm2, alt: "Myntra Jeans Men campaign", label: "Jeans Men Campaign", brand: "Myntra" },
+  { src: turtle1, alt: "Turtle Look 1 editorial", label: "Look 1 — Editorial", brand: "Turtle" },
+  { src: turtle2, alt: "Turtle July Look 7 retouched", label: "Look 7 — Retouch", brand: "Turtle" },
+  { src: turtle3, alt: "Turtle July campaign", label: "July Campaign", brand: "Turtle" },
+  { src: bb1, alt: "BB campaign 006", label: "Campaign 006", brand: "BB" },
+  { src: bb2, alt: "BB campaign 011", label: "Campaign 011", brand: "BB" },
+  { src: bb3, alt: "BB campaign 017", label: "Campaign 017", brand: "BB" },
 ]
 
 const INFLUENCERS = [
@@ -164,38 +180,12 @@ function WorksSection() {
         </h2>
       </div>
 
-      {/* Row 1 — first 5 */}
+      {/* All images — 5 per row */}
       <div className="grid grid-cols-5 gap-px bg-white/5">
-        {WORK_IMAGES.slice(0, 5).map((img, i) => (
+        {WORK_IMAGES.map((img, i) => (
           <button
             key={i}
             onClick={() => openAt(i)}
-            className="relative overflow-hidden group bg-[#0f0f0f] cursor-zoom-in"
-            style={{ aspectRatio: "3/4" }}
-          >
-            <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%)" }} />
-            <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-              <p className="font-mono-dm text-[8px] text-[#c8a96e] tracking-widest mb-0.5">{img.brand}</p>
-              <p className="font-display text-xs text-white leading-snug">{img.label}</p>
-            </div>
-            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div className="w-6 h-6 bg-white/10 backdrop-blur-sm flex items-center justify-center">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" strokeWidth="1.5">
-                  <path d="M1 9l8-8M5 1h4v4"/>
-                </svg>
-              </div>
-            </div>
-          </button>
-        ))}
-      </div>
-
-      {/* Row 2 — remaining 5 */}
-      <div className="grid grid-cols-5 gap-px bg-white/5 mt-px">
-        {WORK_IMAGES.slice(5).map((img, i) => (
-          <button
-            key={i + 5}
-            onClick={() => openAt(i + 5)}
             className="relative overflow-hidden group bg-[#0f0f0f] cursor-zoom-in"
             style={{ aspectRatio: "3/4" }}
           >
