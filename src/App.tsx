@@ -185,6 +185,18 @@ function MahabharatSection() {
             <p className="font-mono-dm text-sm tracking-[0.14em] text-accent uppercase">My role</p>
             <p className="mt-1 text-base font-semibold">AI Photoshop Editor &amp; Poster Designer</p>
           </div>
+          <a
+            href="https://www.hotstar.com/in/shows/mahabharat-ek-dharmayudh/1271499005"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex min-h-11 items-center gap-2 border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+              <path d="m10 8 6 4-6 4z" fill="currentColor" />
+            </svg>
+            Watch on JioHotstar <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
 
         <figure className="min-w-0 border border-accent/30 bg-[#15110d]">
@@ -331,7 +343,15 @@ export default function App() {
                   </span>
                   <div>
                     <p className="font-mono-dm text-[9px] tracking-[0.2em] text-[#c8a96e] mb-1">FEATURED PROJECT</p>
-                    <p className="text-white text-xs font-500 leading-snug mb-1">Chiranjeevi Hanuman: The Eternal</p>
+                    <a
+                      href="https://www.imdb.com/title/tt37959966/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center py-1 text-sm font-medium leading-snug text-accent underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    >
+                      <span>Chiranjeevi Hanuman: The Eternal <span aria-hidden="true">↗</span></span>
+                      <span className="sr-only"> (IMDb, opens in a new tab)</span>
+                    </a>
                     <p className="text-white/40 text-[11px] leading-relaxed">India's first fully generative AI-created feature film, bringing the mythological legend of Lord Hanuman to life.</p>
                   </div>
                 </div>
