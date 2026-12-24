@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react"
 import sandraPhoto from "@/imports/WhatsApp_Image_2026-06-12_at_3.53.44_PM.jpeg"
+import mahabharatCredits from "@/imports/mahabharat-season-2-credits.png"
 import kabirPhoto from "@/imports/image.png"
 import noorPhoto from "@/imports/image-1.png"
 import kavyaPhoto from "@/imports/image-2.png"
@@ -26,6 +27,7 @@ import bb3 from "@/imports/BB_017.png"
 
 const NAV_ITEMS = [
   { label: "Intro", href: "#intro" },
+  { label: "Mahabharat", href: "#mahabharat" },
   { label: "Works", href: "#works" },
   { label: "Social", href: "#social" },
 ]
@@ -163,6 +165,65 @@ function Lightbox({ images, index, onClose, onPrev, onNext }: {
   )
 }
 
+function MahabharatSection() {
+  const [creditsUnavailable, setCreditsUnavailable] = useState(false)
+
+  return (
+    <section id="mahabharat" aria-labelledby="mahabharat-title" className="scroll-mt-14 border-t border-white/10 bg-[#0d0b09]">
+      <div className="mx-auto grid max-w-screen-xl gap-10 px-6 py-20 md:px-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-14 lg:py-28">
+        <div>
+          <p className="mb-5 font-mono-dm text-sm tracking-[0.18em] text-accent uppercase">Featured series</p>
+          <h2 id="mahabharat-title" className="font-display text-[clamp(2rem,7vw,3.5rem)] leading-tight font-bold">
+            Mahabharat:
+            <span className="block text-accent">Ek Dharmayudh</span>
+          </h2>
+          <p className="mt-5 font-mono-dm text-sm leading-relaxed text-[#d5cbbb]">2025 premiere · 2 seasons · JioHotstar India</p>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#d5cbbb]">
+            An AI-based mythological series streaming on JioHotstar in India. Both seasons are available, with Season 2 now streaming.
+          </p>
+          <div className="mt-7 border-l-2 border-accent pl-4">
+            <p className="font-mono-dm text-sm tracking-[0.14em] text-accent uppercase">My role</p>
+            <p className="mt-1 text-base font-semibold">AI Photoshop Editor &amp; Poster Designer</p>
+          </div>
+        </div>
+
+        <figure className="min-w-0 border border-accent/30 bg-[#15110d]">
+          {creditsUnavailable ? (
+            <div className="grid aspect-video place-items-center px-6 text-center text-sm text-[#d5cbbb]">
+              The Season 2 credits image is unavailable.
+            </div>
+          ) : (
+            <img
+              src={mahabharatCredits}
+              alt="Mahabharat: Ek Dharmayudh Season 2 end credits, with Sandra Sabu highlighted under AI Photoshop Editors."
+              width={2720}
+              height={1532}
+              loading="lazy"
+              decoding="async"
+              onError={() => setCreditsUnavailable(true)}
+              className="block h-auto w-full"
+            />
+          )}
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2">
+            <span className="font-mono-dm text-sm text-[#d5cbbb]">Season 2 · On-screen credits</span>
+            {!creditsUnavailable && (
+              <a
+                href={mahabharatCredits}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View full-size Season 2 credits (opens in a new tab)"
+                className="inline-flex min-h-11 items-center gap-2 text-sm text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                View full size <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
 function WorksSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
@@ -214,12 +275,12 @@ export default function App() {
           </a>
           <div className="hidden md:flex items-center gap-10">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} className="font-mono-dm text-[10px] tracking-[0.2em] text-white/40 hover:text-[#c8a96e] transition-colors duration-200">
+              <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center font-mono-dm text-sm tracking-[0.14em] text-[#d5cbbb] transition-colors duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                 {item.label.toUpperCase()}
               </a>
             ))}
           </div>
-          <button className="md:hidden text-white/60 hover:text-white transition-colors" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+          <button className="inline-flex size-11 items-center justify-center text-[#d5cbbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-accent md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
             <div className="flex flex-col gap-1.5">
               <span className={`block w-5 h-px bg-current transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
               <span className={`block w-5 h-px bg-current transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -228,9 +289,9 @@ export default function App() {
           </button>
         </div>
         {menuOpen && (
-          <div className="md:hidden bg-[#0a0a0a] border-t border-white/5 px-6 py-6 flex flex-col gap-5">
+          <div className="flex flex-col border-t border-white/5 bg-[#0a0a0a] px-6 py-3 md:hidden">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} className="font-mono-dm text-xs tracking-widest text-white/50 hover:text-[#c8a96e] transition-colors" onClick={() => setMenuOpen(false)}>
+              <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center font-mono-dm text-sm tracking-widest text-[#d5cbbb] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={() => setMenuOpen(false)}>
                 {item.label.toUpperCase()}
               </a>
             ))}
@@ -292,6 +353,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <MahabharatSection />
 
       {/* ── B: WORKS ── */}
       <WorksSection />
