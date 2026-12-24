@@ -1,6 +1,11 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import sandraPhoto from "@/imports/WhatsApp_Image_2026-06-12_at_3.53.44_PM.jpeg"
 import mahabharatCredits from "@/imports/mahabharat-season-2-credits.png"
+import mahabharatPoster1 from "@/imports/mahabharat-poster-1.webp"
+import mahabharatPoster2 from "@/imports/mahabharat-poster-2.webp"
+import mahabharatPoster3 from "@/imports/mahabharat-poster-3.webp"
+import mahabharatPoster4 from "@/imports/mahabharat-poster-4.webp"
+import mahabharatPoster5 from "@/imports/mahabharat-poster-5.webp"
 import kabirPhoto from "@/imports/image.png"
 import noorPhoto from "@/imports/image-1.png"
 import kavyaPhoto from "@/imports/image-2.png"
@@ -165,6 +170,106 @@ function Lightbox({ images, index, onClose, onPrev, onNext }: {
   )
 }
 
+const MAHABHARAT_POSTERS = [
+  { src: mahabharatPoster1, alt: "Landscape poster with three characters against a fiery palace backdrop." },
+  { src: mahabharatPoster2, alt: "Square ensemble poster with a chariot below the title." },
+  { src: mahabharatPoster3, alt: "Square Season 2 campaign poster." },
+  { src: mahabharatPoster4, alt: "Square poster featuring a royal wedding beneath flower garlands." },
+  { src: mahabharatPoster5, alt: "Landscape Season 2 campaign poster." },
+]
+
+function MahabharatPosterGallery() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
+  const [index, setIndex] = useState<number | null>(null)
+  const [imageFailed, setImageFailed] = useState(false)
+  const poster = index === null ? null : MAHABHARAT_POSTERS[index]
+  const controlClass = "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-accent/50 px-3 py-2 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+
+  function browse(direction: number) {
+    setImageFailed(false)
+    setIndex(current => current === null ? null : (current + direction + MAHABHARAT_POSTERS.length) % MAHABHARAT_POSTERS.length)
+  }
+
+  return (
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="mahabharat-poster-gallery"
+        className={controlClass}
+        onClick={() => {
+          setImageFailed(false)
+          setIndex(0)
+          dialog.current?.showModal()
+        }}
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="15" height="15" rx="2" />
+          <path d="m3 14 4-4 4 4 2-2 5 5m3-10v12a2 2 0 0 1-2 2H7" />
+          <circle cx="13" cy="8" r="1" />
+        </svg>
+        View posters
+      </button>
+      <dialog
+        ref={dialog}
+        id="mahabharat-poster-gallery"
+        aria-labelledby="mahabharat-poster-heading"
+        className="fixed inset-0 m-auto h-[calc(100dvh-2rem)] max-h-none w-[calc(100%-2rem)] max-w-6xl grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overscroll-contain border border-accent/30 bg-[#0d0b09] p-3 text-foreground backdrop:bg-black/85 open:grid sm:p-5"
+        onClose={() => {
+          setIndex(null)
+          trigger.current?.focus()
+        }}
+        onKeyDown={event => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault()
+            browse(event.key === "ArrowLeft" ? -1 : 1)
+          }
+        }}
+      >
+        <header className="flex items-center justify-between gap-3">
+          <h3 id="mahabharat-poster-heading" className="font-display text-lg leading-tight font-bold sm:text-2xl">Mahabharat · Season 2 posters</h3>
+          <button type="button" className={controlClass} onClick={() => dialog.current?.close()}>Close</button>
+        </header>
+        <div
+          className="grid min-h-0 min-w-0 grid-cols-1 grid-rows-1 place-items-center overflow-hidden bg-[#080808]"
+          onTouchStart={event => {
+            const touch = event.touches[0]
+            swipeStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+          }}
+          onTouchCancel={() => { swipeStart.current = null }}
+          onTouchEnd={event => {
+            const start = swipeStart.current
+            swipeStart.current = null
+            if (!start) return
+            const touch = event.changedTouches[0]
+            const dx = touch.clientX - start.x
+            const dy = touch.clientY - start.y
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) browse(dx < 0 ? 1 : -1)
+          }}
+        >
+          {poster && (imageFailed ? (
+            <p className="p-4 text-center text-sm text-[#d5cbbb]">This poster couldn’t be loaded. Try another poster.</p>
+          ) : (
+            <img key={poster.src} src={poster.src} alt={poster.alt} decoding="async" onError={() => setImageFailed(true)} className="h-full min-h-0 w-full min-w-0 object-contain" />
+          ))}
+        </div>
+        <footer className="flex items-center justify-between gap-2">
+          <button type="button" className={controlClass} aria-label="Previous poster" onClick={() => browse(-1)}>
+            <span aria-hidden="true">←</span> Previous
+          </button>
+          <p aria-live="polite" className="shrink-0 font-mono-dm text-sm text-[#d5cbbb]">{index === null ? "" : `${index + 1} / ${MAHABHARAT_POSTERS.length}`}</p>
+          <button type="button" className={controlClass} aria-label="Next poster" onClick={() => browse(1)}>
+            Next <span aria-hidden="true">→</span>
+          </button>
+        </footer>
+      </dialog>
+    </>
+  )
+}
+
 function MahabharatSection() {
   const [creditsUnavailable, setCreditsUnavailable] = useState(false)
 
@@ -216,19 +321,9 @@ function MahabharatSection() {
               className="block h-auto w-full"
             />
           )}
-          <figcaption className="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2">
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
             <span className="font-mono-dm text-sm text-[#d5cbbb]">Season 2 · On-screen credits</span>
-            {!creditsUnavailable && (
-              <a
-                href={mahabharatCredits}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View full-size Season 2 credits (opens in a new tab)"
-                className="inline-flex min-h-11 items-center gap-2 text-sm text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              >
-                View full size <span aria-hidden="true">↗</span>
-              </a>
-            )}
+            <MahabharatPosterGallery />
           </figcaption>
         </figure>
       </div>
